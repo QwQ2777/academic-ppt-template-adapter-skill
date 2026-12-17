@@ -1,0 +1,32 @@
+{
+  "case_id": "<EXACT case_id FROM /input/case.json>",
+  "status": "completed",
+  "summary": "Adapted the presentation onto the target organizer .pptx template preserving Slide Master/Theme inheritance, aspect-ratio-locked figures, whole-deck batch consistency, speaker notes, and page-level evidence mapping.",
+  "output_contract_note": "Include EVERY required field from /input/case.json -> output_contract at top level.",
+  "presentation_pptx": "/app/output/adapted_presentation.pptx",
+  "evidence_map_json": "/app/output/evidence_map.json",
+  "evidence_map_md": "/app/output/evidence_map.md",
+  "adaptation_manifest_json": "/app/output/adaptation_manifest.json",
+  "deviation_report_json": "/app/output/deviation_report.json",
+  "render_report_json": "/app/output/render_report.json",
+  "preview_pdf": "/app/output/previews/adapted_presentation.pdf",
+  "preview_png_dir": "/app/output/previews/slides",
+  "sources": [
+    {"path": "/input/<target_template.pptx>", "sha256": "<SHA-256>", "role": "target_template"},
+    {"path": "/input/<source_deck_or_paper>", "sha256": "<SHA-256>", "role": "source_material"}
+  ],
+  "change_records": {
+    "template_profile": "/app/work/template_profile.json",
+    "source_deck_ir": "/app/work/source_deck_ir.json",
+    "adaptation_plan": "/app/work/adaptation_plan.json"
+  },
+  "uncertainty": [
+    "Explicitly report any missing system fonts, placeholder fallbacks, or renderer limitations."
+  ],
+  "verification": {
+    "overall_status": "PASS",
+    "passed_checks": 10,
+    "total_checks": 10,
+    "verification_report": "/app/output/verification_report.json"
+  }
+}

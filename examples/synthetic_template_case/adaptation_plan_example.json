@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "case_id": "synthetic-tpl-adapt-001",
+  "output_pptx_name": "adapted_biosensor_talk.pptx",
+  "target_template_pptx": "target_16x9_template.pptx",
+  "batch_rules": {
+    "lock_aspect_ratio": true,
+    "min_body_font_pt": 11.0,
+    "enforce_wcag_contrast": true,
+    "preserve_speaker_notes": true
+  },
+  "slides": [
+    {
+      "slide_number": 1,
+      "narrative_stage": "title",
+      "layout_kind": "title_slide",
+      "title": "Hybrid Spectrophotometric Calibration for Microfluidic Biosensors",
+      "subtitle": "D. Wu, E. Park | Adapted to Conference 16:9 Master Template",
+      "bullets": [],
+      "footer_citation": "Source: synthetic_paper.md (p. 1)",
+      "speaker_notes": {
+        "transition": "Welcome; this presentation summarizes our dual-reference microfluidic calibration approach.",
+        "emphasis": "State the headline result: cutting cartridge-to-cartridge variance from 8.4% down to 1.9% (~30 s).",
+        "qa_backup": "Synthetic 3-page paper example illustrating template inheritance and multi-figure reflow."
+      },
+      "evidence": {
+        "section": "Title & Motivation",
+        "pages": [1],
+        "figures_tables": [],
+        "evidence_type": "text_quote"
+      }
+    },
+    {
+      "slide_number": 2,
+      "narrative_stage": "problem",
+      "layout_kind": "bullets_only",
+      "title": "Cartridge Path-Length Drift & Turbidity Limit Point-of-Care Accuracy",
+      "bullets": [
+        "Manufacturing Variance: Disposable microfluidic cartridges exhibit 8.4% optical path-length CV.",
+        "Single-Wavelength Failure: Prior single-reference normalization degrades under ambient turbidity shifts.",
+        "Target Goal: Achieve sub-2% reproducibility across cartridges without manual per-chip recalibration."
+      ],
+      "footer_citation": "Source: Section 1 Motivation (p. 1)",
+      "speaker_notes": {
+        "transition": "Let us begin with the physical drift mechanism degrading disposable cartridges.",
+        "emphasis": "Highlight that 8.4% baseline CV exceeds clinical point-of-care tolerance (~60 s).",
+        "qa_backup": "Baseline metrics come from Table 1 on p. 3: raw absorbance shows R^2 = 0.941 and LoD = 14.2 μM."
+      },
+      "evidence": {
+        "section": "Section 1 Motivation",
+        "pages": [1],
+        "figures_tables": [],
+        "evidence_type": "prior_work"
+      }
+    },
+    {
+      "slide_number": 3,
+      "narrative_stage": "evidence",
+      "layout_kind": "multi_figure",
+      "title": "Dual-Wavelength Architecture & Calibration Cut Cartridge CV to 1.9%",
+      "figures": [
+        {
+          "figure_id": "Figure 1",
+          "path": "fig1_cartridge.png",
+          "evidence_type": "schematic_diagram",
+          "caption": "Figure 1 (p. 2): Dual-wavelength (450/620 nm) microfluidic schematic."
+        },
+        {
+          "figure_id": "Figure 2",
+          "path": "fig2_calibration.png",
+          "evidence_type": "experimental_data",
+          "caption": "Figure 2 (p. 2): Experimental calibration across 10–500 μM (n = 36, p < 0.001)."
+        }
+      ],
+      "bullets": [
+        "Dual-Channel Sensing: Simultaneous 450 nm analyte readout and 620 nm turbidity reference (Figure 1, schematic).",
+        "Empirical Validation: Reduces CV from 8.4% to 1.9% across n = 36 cartridges (Figure 2, experimental data, p < 0.001)."
+      ],
+      "footer_citation": "Source: Section 2 Method & Results (p. 2) | Figure 1, Figure 2",
+      "speaker_notes": {
+        "transition": "Pairing an internal 620 nm turbidity channel directly resolves the path-length drift.",
+        "emphasis": "Point left to the schematic cartridge architecture and right to the empirical calibration curve across 36 cartridges (~100 s).",
+        "qa_backup": "Clearly distinguish Figure 1 (conceptual schematic) from Figure 2 (experimental n = 36 measurements)."
+      },
+      "evidence": {
+        "section": "Section 2 Dual-Reference Method & Figures",
+        "pages": [2],
+        "figures_tables": ["Figure 1", "Figure 2"],
+        "evidence_type": "experimental_data"
+      }
+    },
+    {
+      "slide_number": 4,
+      "narrative_stage": "comparison",
+      "layout_kind": "table_slide",
+      "title": "Dual-Reference Calibration Achieves R^2 = 0.996 and 2.4 μM LoD",
+      "table": {
+        "headers": ["Method", "Linearity R^2", "Cartridge CV (%)", "LoD (μM)"],
+        "rows": [
+          ["Raw Absorbance", "0.941", "8.4", "14.2"],
+          ["Single-Ref (Prior)", "0.972", "4.6", "7.8"],
+          ["Dual-Ref (Ours)", "0.996", "1.9", "2.4"]
+        ],
+        "highlight_row": 2
+      },
+      "bullets": [
+        "Benchmark Setup: n = 36 disposable cartridges measured at 25 °C across 10–500 μM.",
+        "Sensitivity Gain: 3.25x lower LoD than prior single-reference normalization (2.4 vs. 7.8 μM)."
+      ],
+      "footer_citation": "Source: Section 3 Benchmark Table (p. 3) | Table 1",
+      "speaker_notes": {
+        "transition": "Table 1 quantifies the improvement across linearity, variance, and limit of detection.",
+        "emphasis": "Call attention to the highlighted bottom row showing simultaneous gains in R^2, CV, and LoD (~90 s).",
+        "qa_backup": "All entries in Table 1 (p. 3) reflect identical 25 °C experimental protocols across n = 36 cartridges."
+      },
+      "evidence": {
+        "section": "Section 3 Benchmark Table",
+        "pages": [3],
+        "figures_tables": ["Table 1"],
+        "evidence_type": "table_data"
+      }
+    },
+    {
+      "slide_number": 5,
+      "narrative_stage": "limitations",
+      "layout_kind": "two_column",
+      "title": "Hardware Tradeoffs & Practical Deployment Takeaways",
+      "columns": [
+        {
+          "heading": "Known Limitations (p. 3)",
+          "bullets": [
+            "Optical BOM Cost: Dual-LED module adds +12% hardware component cost.",
+            "Sample Scope: Whole blood above 45% hematocrit lies outside current calibration range."
+          ]
+        },
+        {
+          "heading": "Key Takeaways (p. 3)",
+          "bullets": [
+            "Sub-2% Reproducibility: Cuts cartridge CV from 8.4% to 1.9% (p < 0.001).",
+            "Drop-In Precision: Achieves R^2 = 0.996 and 2.4 μM LoD without manual chip tuning."
+          ]
+        }
+      ],
+      "footer_citation": "Source: Section 3 Limitations (p. 3)",
+      "speaker_notes": {
+        "transition": "To conclude, here are the practical deployment boundaries alongside the main gains.",
+        "emphasis": "Be transparent about the +12% dual-LED BOM cost and 45% hematocrit ceiling before summarizing (~60 s).",
+        "qa_backup": "Both hardware overhead (+12%) and hematocrit ceiling (45%) are explicitly documented on p. 3."
+      },
+      "evidence": {
+        "section": "Section 3 Limitations",
+        "pages": [3],
+        "figures_tables": [],
+        "evidence_type": "text_quote"
+      }
+    }
+  ]
+}

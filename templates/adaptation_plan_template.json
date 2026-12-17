@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "case_id": "<EXACT case_id FROM /input/case.json>",
+  "output_pptx_name": "adapted_presentation.pptx",
+  "target_template_pptx": "target_template.pptx",
+  "source_deck_pptx": "source_old_deck.pptx",
+  "batch_rules": {
+    "lock_aspect_ratio": true,
+    "min_body_font_pt": 11.0,
+    "enforce_wcag_contrast": true,
+    "uniform_footer_prefix": "Source:",
+    "preserve_speaker_notes": true,
+    "allow_auto_split": false
+  },
+  "constraints": {
+    "min_slides": 4,
+    "max_slides": 12
+  },
+  "slides": [
+    {
+      "slide_number": 1,
+      "source_slide_index": 0,
+      "narrative_stage": "title",
+      "layout_kind": "title_slide",
+      "layout_index": 0,
+      "title": "Exact Presentation Title",
+      "subtitle": "Authors | Affiliation | Conference Template",
+      "bullets": [],
+      "figures": [],
+      "table": null,
+      "footer_citation": "Source: paper.pdf (p. 1)",
+      "speaker_notes": {
+        "transition": "Open with the core scientific contribution.",
+        "emphasis": "Introduce authors and talk roadmap (~30 s).",
+        "qa_backup": "Title and affiliation verified from source p. 1."
+      },
+      "evidence": {
+        "section": "Title & Abstract",
+        "pages": [1],
+        "figures_tables": [],
+        "evidence_type": "text_quote",
+        "verbatim_quotes": ["Exact title / abstract quote."],
+        "verified_metrics": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "<EXACT case_id>",
+  "total_slides": 1,
+  "deviations": [
+    {
+      "slide_number": 3,
+      "code": "placeholder_fallback_safe_zone",
+      "severity": "info",
+      "detail": "Target layout lacked dedicated picture placeholder; placed figure inside computed safe content zone avoiding master logo exclusion box."
+    }
+  ]
+}
